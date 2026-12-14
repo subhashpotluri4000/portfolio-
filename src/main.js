@@ -123,41 +123,58 @@ if (finePointer && !reduce) {
   }, { target: $('.hero'), offset: ['start start', 'end start'] });
 }
 
-/* ---------- Magnetic buttons ---------- */
+/* ---------- Magnetic buttons (spring back home on leave) ---------- */
 if (finePointer && !reduce) {
   $$('.magnetic').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
       const r = b.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
-      b.style.transform = `translate(${x}px, ${y}px)`;
+      const x = (e.clientX - r.left - r.width / 2) * 0.18, y = (e.clientY - r.top - r.height / 2) * 0.28;
+      b.style.transition = 'transform .15s ease-out, background .2s, border-color .2s, color .2s';
+      b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     });
-    b.addEventListener('pointerleave', () => {
-      animate(b, { transform: 'translate(0px, 0px)' }, { type: 'spring', stiffness: 300, damping: 15 });
-    });
+    const home = () => {
+      b.style.transition = 'transform .6s cubic-bezier(.3,1.6,.5,1), background .2s, border-color .2s, color .2s';
+      b.style.transform = '';
+    };
+    b.addEventListener('pointerleave', home);
+    b.addEventListener('blur', home);
   });
 }
 
-/* ---------- Viewfinder cursor ---------- */
-if (finePointer && !reduce) {
+/* ---------- Clapperboard pointer + action label ---------- */
+if (finePointer) {
+  document.documentElement.classList.add('clap');
   const cur = $('.cursor');
   const label = $('.cursor-label');
   document.documentElement.classList.add('has-cursor');
-  let x = -100, y = -100, cx = -100, cy = -100;
-  window.addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
-  window.addEventListener('pointerdown', () => cur.classList.add('down'));
-  window.addEventListener('pointerup', () => cur.classList.remove('down'));
+  let x = -200, y = -200;
+  let raf = 0;
+  const paint = () => { raf = 0; cur.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+  window.addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
   document.addEventListener('pointerover', (e) => {
     const t = e.target.closest('[data-cursor]');
     if (t) { label.textContent = t.dataset.cursor; cur.classList.add('active'); }
     else cur.classList.remove('active');
   });
-  document.addEventListener('pointerleave', () => { x = -100; y = -100; });
-  const tick = () => {
-    cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-    cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    requestAnimationFrame(tick);
-  };
-  tick();
+  document.addEventListener('pointerleave', () => cur.classList.remove('active'));
+}
+
+/* ---------- Rewind: back to the titles and replay them ---------- */
+const rewind = $('.rewind');
+if (rewind) {
+  rewind.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#top');
+    if (reduce) return;
+    const chars = $$('.title .ch');
+    const replay = () => {
+      animate(chars, { opacity: [0, 1], transform: ['translateY(40%) rotateX(-95deg)', 'translateY(0) rotateX(0deg)'] },
+        { delay: stagger(0.045), duration: 0.9, ease: [0.2, 0.8, 0.2, 1] });
+    };
+    const wait = () => { if (window.scrollY < 40) replay(); else requestAnimationFrame(wait); };
+    setTimeout(wait, 200);
+  });
 }
 
 /* ---------- Credits roll upward as you reach the end ---------- */
