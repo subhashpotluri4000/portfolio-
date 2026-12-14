@@ -115,7 +115,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:59;bac
 /* mova */
 .logline{max-width:54em;margin:0 0 44px;font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--muted)}
 .logline strong{color:var(--text);font-weight:600}
-.bin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.bin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
 .bin button{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--muted);font:500 12px/1.3 var(--mono);text-align:left;cursor:pointer;transition:border-color .2s,color .2s}
 .bin button img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:left top;border-radius:4px;opacity:.75}
 .bin button[aria-selected="true"]{border-color:var(--accent);color:var(--text)}
