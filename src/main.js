@@ -37,7 +37,7 @@ else reveals.forEach((el) => inView(el, () => { el.classList.add('in'); }, { mar
 if (!reduce) {
   $$('.scene-head h2').forEach((h) => {
     h.style.clipPath = 'inset(0 100% 0 0)';
-    inView(h, () => { animate(h, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }, { duration: 0.9, ease: [0.7, 0, 0.2, 1] }); }, { amount: 0.4 });
+    inView(h.parentElement, () => { animate(h, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'] }, { duration: 0.9, ease: [0.7, 0, 0.2, 1] }); }, { amount: 0.3 });
   });
   /* Kit chips drop in one by one */
   $$('.chips').forEach((ul) => {
