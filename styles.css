@@ -214,6 +214,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:59;bac
 .glare{position:absolute;inset:0;border-radius:10px;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;
   background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 45%)}
 .hero-monitor:hover .glare{opacity:1}
+.stretch-link{position:absolute;inset:0;z-index:3;border-radius:10px}
+.hero-monitor{cursor:pointer}
 [data-tilt]{transform-style:preserve-3d;will-change:transform}
 .card{position:relative;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
