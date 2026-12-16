@@ -294,14 +294,20 @@
     <source data-src="/assets/archivist/archivist-demo.mp4" type="video/mp4">
   </video>
   <ul class="pop-shots">
-    <li><img src="/assets/archivist/archivist-1-cited-answer.webp" loading="lazy" decoding="async" alt="Archivist answering a leave-policy question with citations to the employee handbook, page 3"><span>Cited answers</span></li>
-    <li><img src="/assets/archivist/archivist-2-approval.webp" loading="lazy" decoding="async" alt="Archivist showing an AI-prepared task waiting for the user's approval"><span>Approve first</span></li>
-    <li><img src="/assets/archivist/archivist-3-evals-30-of-30.webp" loading="lazy" decoding="async" alt="Archivist eval results: 30 of 30 test questions passed"><span>30/30 evals</span></li>
+    <li><button class="shot-btn" type="button" data-shot data-cursor="View" aria-label="View full screen: Cited answers"><img src="/assets/archivist/archivist-1-cited-answer.webp" loading="lazy" decoding="async" alt="Archivist answering a leave-policy question with citations to the employee handbook, page 3"></button><span>Cited answers</span></li>
+    <li><button class="shot-btn" type="button" data-shot data-cursor="View" aria-label="View full screen: Approve first"><img src="/assets/archivist/archivist-2-approval.webp" loading="lazy" decoding="async" alt="Archivist showing an AI-prepared task waiting for the user's approval"></button><span>Approve first</span></li>
+    <li><button class="shot-btn" type="button" data-shot data-cursor="View" aria-label="View full screen: 30/30 evals"><img src="/assets/archivist/archivist-3-evals-30-of-30.webp" loading="lazy" decoding="async" alt="Archivist eval results: 30 of 30 test questions passed"></button><span>30/30 evals</span></li>
   </ul>
   <p class="pop-note">Sample documents for a fictional company. No real data.</p>
   <p class="pop-links"><a class="btn btn-primary" href="https://knowledge-assistant-virid.vercel.app" target="_blank" rel="noopener">Open Archivist <span aria-hidden="true">↗</span></a> <a class="btn btn-ghost" href="https://github.com/subhashpotluri4000/knowledge-assistant" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
 </dialog>
 <dialog class="tc-stage" id="tc-stage" aria-label="Title card"></dialog>
+<dialog class="shot-view" id="shot-view" aria-label="Screenshot">
+  <button class="sv-close" type="button" data-sv-close aria-label="Close">✕</button>
+  <button class="sv-nav sv-prev" type="button" data-sv-prev aria-label="Previous screenshot">‹</button>
+  <figure class="sv-fig"><img alt=""><figcaption></figcaption></figure>
+  <button class="sv-nav sv-next" type="button" data-sv-next aria-label="Next screenshot">›</button>
+</dialog>
 <script src="/main.js" defer></script>
 </body>
 </html>

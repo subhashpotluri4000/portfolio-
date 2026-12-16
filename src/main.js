@@ -401,3 +401,28 @@ $$('a[data-tc-title]').forEach((a) => {
     playTitleCard(tcStage, a.dataset).then(go);
   });
 });
+
+/* ---------- Screenshot viewer: full screen only when a thumbnail is clicked ---------- */
+const sv = $('#shot-view');
+if (sv && typeof sv.showModal === 'function') {
+  const svImg = $('img', sv), svCap = $('figcaption', sv);
+  let list = [], idx = 0, opener = null;
+  const show = (i) => {
+    idx = (i + list.length) % list.length;
+    const b = list[idx], im = $('img', b);
+    svImg.src = im.currentSrc || im.src; svImg.alt = im.alt;
+    svCap.textContent = `${idx + 1} / ${list.length} · ${b.parentElement.querySelector('span')?.textContent || ''}`;
+    const many = list.length > 1;
+    $('[data-sv-prev]', sv).hidden = !many; $('[data-sv-next]', sv).hidden = !many;
+  };
+  $$('[data-shot]').forEach((b) => b.addEventListener('click', () => {
+    list = $$('[data-shot]', b.closest('ul') || document); opener = b;
+    show(list.indexOf(b)); sv.showModal();
+  }));
+  $('[data-sv-close]', sv).addEventListener('click', () => sv.close());
+  $('[data-sv-prev]', sv).addEventListener('click', () => show(idx - 1));
+  $('[data-sv-next]', sv).addEventListener('click', () => show(idx + 1));
+  sv.addEventListener('click', (e) => { if (e.target === sv) sv.close(); });
+  sv.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+  sv.addEventListener('close', () => { opener?.focus(); });
+}
