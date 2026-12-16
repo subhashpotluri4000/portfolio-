@@ -334,3 +334,21 @@ html.pop-open{overflow:hidden}
   .pop-shots{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.reel-pop[open]{animation:none}}
+
+/* Title cards: every project opens like a film (template, no page length) */
+.tc-stage{padding:0;margin:0;border:0;width:100vw;height:100vh;max-width:none;max-height:none;background:transparent;overflow:hidden}
+.tc-stage::backdrop{background:#050608}
+.tcard{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#050608;color:var(--text);text-align:center;cursor:pointer;animation:tc-out .35s ease 1.55s forwards}
+.tcard::before,.tcard::after{content:"";position:absolute;left:0;right:0;height:11%;background:#000;animation:tc-bars .5s cubic-bezier(.7,0,.2,1) both}
+.tcard::before{top:0;transform-origin:top}.tcard::after{bottom:0;transform-origin:bottom}
+.tc-tag{margin:0;font:500 12px/1.4 var(--mono);letter-spacing:.24em;color:var(--tc);opacity:0;animation:tc-in .5s ease .15s forwards}
+.tc-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(56px,11vw,150px);line-height:.95;text-transform:uppercase;color:var(--tc);letter-spacing:.02em;opacity:0;filter:blur(8px);transform:scale(1.08);animation:tc-title .8s cubic-bezier(.2,.8,.2,1) .25s forwards;text-shadow:0 0 40px color-mix(in srgb,var(--tc) 35%,transparent)}
+.tc-line{margin:0;max-width:34em;font-size:clamp(15px,1.6vw,18px);line-height:1.55;color:var(--muted);opacity:0;animation:tc-in .6s ease .6s forwards}
+.tc-credit{margin:10px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--dim);opacity:0;animation:tc-in .6s ease .8s forwards}
+.tc-skip{position:absolute;right:20px;bottom:calc(11% + 14px);z-index:1;font:11px/1 var(--mono);color:var(--dim);letter-spacing:.12em}
+@keyframes tc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tc-title{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes tc-bars{from{transform:scaleY(4.5)}to{transform:scaleY(1)}}
+@keyframes tc-out{to{opacity:0;visibility:hidden}}
+.reel-pop{position:fixed}
+.reel-pop .tcard{position:absolute;border-radius:inherit}

@@ -329,7 +329,10 @@ $$('[data-open]').forEach((btn) => {
     }
     dlg.showModal();
     document.documentElement.classList.add('pop-open');
-    if (video && !reduce) video.play().catch(() => {});
+    dlg.scrollTop = 0;
+    (window.__playTitleCard ? window.__playTitleCard(dlg, btn.dataset) : Promise.resolve()).then(() => {
+      if (video && !reduce && dlg.open) video.play().catch(() => {});
+    });
   });
   $('[data-close]', dlg)?.addEventListener('click', close);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
@@ -337,5 +340,52 @@ $$('[data-open]').forEach((btn) => {
     document.documentElement.classList.remove('pop-open');
     if (video) video.pause();
     btn.focus();
+  });
+});
+
+/* ---------- Title cards (one template for every project) ---------- */
+const TC_MS = 1900;
+function playTitleCard(host, d) {
+  return new Promise((done) => {
+    if (reduce || !d.tcTitle) { done(); return; }
+    const card = document.createElement('div');
+    card.className = 'tcard';
+    card.style.setProperty('--tc', d.tcColor || 'var(--accent)');
+    card.setAttribute('role', 'presentation');
+    const el = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+    card.append(
+      el('p', 'tc-tag', d.tcTag || ''),
+      el('p', 'tc-title', d.tcTitle),
+      el('p', 'tc-line', d.tcLine || ''),
+      el('p', 'tc-credit', 'A P.V.S Subhash production · 2026'),
+      el('span', 'tc-skip', 'Click to skip')
+    );
+    let t = 0;
+    const finish = () => { clearTimeout(t); card.remove(); host.removeEventListener('keydown', onKey, true); done(); };
+    const onKey = (e) => { if (e.key !== 'Escape') { e.preventDefault(); finish(); } };
+    card.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
+    host.addEventListener('keydown', onKey, true);
+    host.prepend(card);
+    t = setTimeout(finish, TC_MS);
+  });
+}
+window.__playTitleCard = playTitleCard;
+
+/* Clips that link to a scene (MOVA): title card first, then go to the scene */
+const tcStage = $('#tc-stage');
+$$('a[data-tc-title]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    if (reduce || !tcStage || typeof tcStage.showModal !== 'function') return;
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    tcStage.showModal();
+    let gone = false;
+    const go = () => {
+      if (gone) return; gone = true;
+      if (tcStage.open) tcStage.close();
+      if (target) { document.documentElement.style.scrollBehavior = 'auto'; target.scrollIntoView(); document.documentElement.style.scrollBehavior = ''; history.replaceState(null, '', a.getAttribute('href')); }
+    };
+    tcStage.addEventListener('cancel', go, { once: true });
+    playTitleCard(tcStage, a.dataset).then(go);
   });
 });
