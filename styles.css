@@ -292,3 +292,45 @@ main{overflow-x:clip}
   .beam{display:none}
   .slide{transition:none}
 }
+
+/* Archivist clip (V2) — brass accent borrowed from the project */
+.clip-arch{--brass:#8C6A2F;--brass-hi:#D2AE68;flex:0 1 72%;margin-left:22%;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:center;background:var(--panel2);border:1px solid #2E3137;border-left:3px solid var(--brass);color:var(--text);box-shadow:0 0 0 0 transparent;transition:box-shadow .3s,border-color .3s}
+.clip-arch:hover{box-shadow:0 10px 40px -12px rgba(140,106,47,.55);border-color:#3A3E45;border-left-color:var(--brass-hi)}
+.clip-arch .arch-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.clip-arch .clip-tag{color:var(--brass-hi)}
+.clip-arch .clip-title{margin:0;font-weight:400}
+.clip-arch .clip-text{margin:0;color:var(--muted);font-weight:400}
+.clip-arch .clip-meta{color:var(--muted)}
+.arch-links{display:flex;gap:18px;margin-top:6px;font:500 13px/1.4 var(--mono)}
+.arch-links a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:1px}
+.arch-links a:hover{color:var(--brass-hi)}
+.arch-poster{position:relative;display:block;padding:0;border:1px solid #3A3E45;border-radius:6px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:640/380}
+.arch-poster img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .25s,transform .4s}
+.arch-poster:hover img{opacity:1;transform:scale(1.04)}
+.arch-play{position:absolute;left:8px;bottom:8px;padding:4px 8px;border-radius:4px;background:rgba(14,15,17,.85);color:var(--text);font:500 11px/1.3 var(--mono)}
+.arch-play span{color:var(--brass-hi)}
+
+/* pop-up panel for extra screens (not on the page) */
+.reel-pop{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:20px 22px 22px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-top:3px solid #8C6A2F;border-radius:10px;box-shadow:0 40px 120px rgba(0,0,0,.7);overflow:auto}
+.reel-pop::backdrop{background:rgba(5,6,8,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.reel-pop[open]{animation:popin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes popin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.pop-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pop-tag{margin:0;font:500 12px/1.4 var(--mono);letter-spacing:.12em;color:#D2AE68}
+.pop-close{width:36px;height:36px;border-radius:50%;border:1px solid #3A3E45;background:transparent;color:var(--text);font-size:15px;cursor:pointer}
+.pop-close:hover{border-color:#D2AE68;color:#D2AE68}
+.pop-title{margin:2px 0 14px;font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1;text-transform:uppercase}
+.pop-video{display:block;width:100%;height:auto;aspect-ratio:1280/760;border-radius:6px;background:#000;border:1px solid var(--line)}
+.pop-shots{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pop-shots li{display:flex;flex-direction:column;gap:6px;font:500 12px/1.3 var(--mono);color:var(--muted)}
+.pop-shots img{display:block;width:100%;height:auto;border-radius:5px;border:1px solid var(--line)}
+.pop-note{margin:14px 0 0;font-size:13px;color:var(--dim)}
+.pop-links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+html.pop-open{overflow:hidden}
+@media (max-width:640px){
+  .clip-arch{flex:auto;margin-left:0;grid-template-columns:1fr;gap:14px}
+  .arch-poster{order:-1}
+  .reel-pop{padding:16px}
+  .pop-shots{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.reel-pop[open]{animation:none}}

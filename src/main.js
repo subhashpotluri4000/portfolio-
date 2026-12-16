@@ -315,3 +315,27 @@ void main(){
   setTimeout(() => cv.classList.add('on'), 900);
   start();
 }
+
+/* ---------- Pop-up reels (extra screens live here, not on the page) ---------- */
+$$('[data-open]').forEach((btn) => {
+  const dlg = document.getElementById(btn.dataset.open);
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const video = $('video', dlg);
+  const close = () => dlg.close();
+  btn.addEventListener('click', () => {
+    if (video) {
+      const src = $('source[data-src]', video);
+      if (src && !src.src) { src.src = src.dataset.src; video.load(); }
+    }
+    dlg.showModal();
+    document.documentElement.classList.add('pop-open');
+    if (video && !reduce) video.play().catch(() => {});
+  });
+  $('[data-close]', dlg)?.addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => {
+    document.documentElement.classList.remove('pop-open');
+    if (video) video.pause();
+    btn.focus();
+  });
+});

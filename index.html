@@ -99,7 +99,7 @@
     <header class="scene-head reveal">
       <p class="scene-no">SCENE 03</p>
       <h2>The Timeline</h2>
-      <p class="scene-meta">1 clip live · more rendering</p>
+      <p class="scene-meta">2 clips live · more rendering</p>
     </header>
     <div class="timeline reveal" role="list">
       <div class="ruler" aria-hidden="true"><span>00:00</span> <span>00:10</span> <span>00:20</span> <span>00:30</span></div>
@@ -114,12 +114,22 @@
       </div>
       <div class="track" role="listitem">
         <span class="track-label" aria-hidden="true">V2</span>
-        <div class="clip clip-render" data-tilt>
-          <span class="clip-tag">RENDERING</span>
-          <span class="clip-title small">Next reel</span>
-          <span class="clip-text">New AI automation projects are in production. They land here when they ship.</span>
-          <span class="progress" aria-hidden="true"><span></span></span>
-        </div>
+        <article class="clip clip-arch" data-tilt>
+          <div class="arch-copy">
+            <span class="clip-tag">LIVE · 30/30 EVALS</span>
+            <h3 class="clip-title small">Archivist</h3>
+            <p class="clip-text">Ask your company documents anything: cited answers with the exact page, an honest "not found", and AI actions that wait for your approval.</p>
+            <span class="clip-meta">React · Supabase · Gemini · Vercel</span>
+            <span class="arch-links">
+              <a href="https://knowledge-assistant-virid.vercel.app" target="_blank" rel="noopener" data-cursor="Open">Live <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/subhashpotluri4000/knowledge-assistant" target="_blank" rel="noopener" data-cursor="Open">GitHub <span aria-hidden="true">↗</span></a>
+            </span>
+          </div>
+          <button class="arch-poster" type="button" data-open="arch-reel" data-cursor="Play" aria-label="Watch the 28 second Archivist demo and screenshots">
+            <img src="/assets/archivist/archivist-poster.webp" width="640" height="380" alt="" loading="lazy" decoding="async">
+            <span class="arch-play"><span aria-hidden="true">▶</span> Watch 28 s demo</span>
+          </button>
+        </article>
       </div>
       <div class="track audio" aria-hidden="true"><span class="track-label">A1</span> <span class="wave"></span></div>
       <span class="playhead" aria-hidden="true"></span>
@@ -260,6 +270,24 @@
 </section>
 </main>
 
+
+<dialog class="reel-pop" id="arch-reel" aria-labelledby="arch-reel-title">
+  <div class="pop-head">
+    <p class="pop-tag">V2 · ARCHIVIST · DAILIES</p>
+    <button class="pop-close" type="button" data-close aria-label="Close">✕</button>
+  </div>
+  <h3 id="arch-reel-title" class="pop-title">Archivist</h3>
+  <video class="pop-video" muted playsinline loop controls preload="none" poster="/assets/archivist/archivist-poster.webp" width="1280" height="760">
+    <source data-src="/assets/archivist/archivist-demo.mp4" type="video/mp4">
+  </video>
+  <ul class="pop-shots">
+    <li><img src="/assets/archivist/archivist-1-cited-answer.webp" loading="lazy" decoding="async" alt="Archivist answering a leave-policy question with citations to the employee handbook, page 3"><span>Cited answers</span></li>
+    <li><img src="/assets/archivist/archivist-2-approval.webp" loading="lazy" decoding="async" alt="Archivist showing an AI-prepared task waiting for the user's approval"><span>Approve first</span></li>
+    <li><img src="/assets/archivist/archivist-3-evals-30-of-30.webp" loading="lazy" decoding="async" alt="Archivist eval results: 30 of 30 test questions passed"><span>30/30 evals</span></li>
+  </ul>
+  <p class="pop-note">Sample documents for a fictional company. No real data.</p>
+  <p class="pop-links"><a class="btn btn-primary" href="https://knowledge-assistant-virid.vercel.app" target="_blank" rel="noopener">Open Archivist <span aria-hidden="true">↗</span></a> <a class="btn btn-ghost" href="https://github.com/subhashpotluri4000/knowledge-assistant" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+</dialog>
 <script src="/main.js" defer></script>
 </body>
 </html>
