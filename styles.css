@@ -361,3 +361,12 @@ html.pop-open{overflow:hidden}
 .mova-links{position:relative;z-index:2;align-self:flex-start;width:fit-content}
 .mova-links a{color:var(--accent-ink);border-bottom-color:var(--accent-ink)}
 .mova-links a:hover{color:#fff;border-bottom-color:#fff}
+
+/* project explanation inside pop-ups (every project gets one) */
+.pop-logline{margin:0 0 16px;max-width:52em;font-size:16px;line-height:1.6;color:var(--text)}
+.pop-logline b{color:#D2AE68;font-weight:600}
+.pop-facts{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pop-facts li{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-left:2px solid #8C6A2F;border-radius:6px}
+.pop-facts b{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#D2AE68}
+.pop-facts span{font-size:14px;line-height:1.5;color:var(--muted)}
+@media (max-width:640px){.pop-facts{grid-template-columns:1fr}.pop-logline{font-size:15px}}
