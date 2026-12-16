@@ -352,3 +352,12 @@ html.pop-open{overflow:hidden}
 @keyframes tc-out{to{opacity:0;visibility:hidden}}
 .reel-pop{position:fixed}
 .reel-pop .tcard{position:absolute;border-radius:inherit}
+
+/* MOVA clip: whole card opens the case study; Live/GitHub sit above it */
+.clip-live{position:relative}
+.clip-live .clip-stretch{position:absolute;inset:0;z-index:1;border-radius:6px}
+.clip-live .clip-title{margin:0;font-weight:400}
+.clip-live .clip-text{margin:0}
+.mova-links{position:relative;z-index:2;align-self:flex-start;width:fit-content}
+.mova-links a{color:var(--accent-ink);border-bottom-color:var(--accent-ink)}
+.mova-links a:hover{color:#fff;border-bottom-color:#fff}
