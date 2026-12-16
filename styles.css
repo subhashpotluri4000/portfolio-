@@ -370,3 +370,11 @@ html.pop-open{overflow:hidden}
 .pop-facts b{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#D2AE68}
 .pop-facts span{font-size:14px;line-height:1.5;color:var(--muted)}
 @media (max-width:640px){.pop-facts{grid-template-columns:1fr}.pop-logline{font-size:15px}}
+
+/* Archivist clip: whole card opens the pop-up (like MOVA); links sit above */
+.clip-arch{position:relative}
+.clip-arch .clip-stretch{position:absolute;inset:0;z-index:1;border:0;padding:0;margin:0;background:transparent;border-radius:6px;cursor:pointer}
+.clip-arch .arch-links{position:relative;z-index:2;width:fit-content}
+.clip-arch:hover .arch-poster img{opacity:1;transform:scale(1.04)}
+.clip-arch .arch-poster{cursor:inherit}
+.clip-arch .arch-poster{pointer-events:none}
