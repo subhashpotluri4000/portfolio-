@@ -335,9 +335,21 @@ $$('[data-open]').forEach((btn) => {
     });
   });
   $('[data-close]', dlg)?.addEventListener('click', close);
+  const full = $('[data-full]', dlg);
+  const setFull = (on) => {
+    dlg.classList.toggle('is-full', on);
+    if (full) {
+      full.setAttribute('aria-pressed', String(on));
+      full.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      full.title = on ? 'Exit full screen' : 'Full screen';
+      const t = $('.pop-full-txt', full); if (t) t.textContent = on ? 'Exit full screen' : 'Full screen';
+    }
+  };
+  full?.addEventListener('click', () => setFull(!dlg.classList.contains('is-full')));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => {
     document.documentElement.classList.remove('pop-open');
+    setFull(false);
     if (video) video.pause();
     btn.focus();
   });
