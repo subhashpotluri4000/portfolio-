@@ -427,3 +427,16 @@ if (sv && typeof sv.showModal === 'function') {
   sv.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
   sv.addEventListener('close', () => { opener?.focus(); });
 }
+
+/* ---------- Menu shows which scene you are in ---------- */
+const navLinks = $$('.topbar nav a');
+if (navLinks.length && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const a = navLinks.find((l) => l.getAttribute('href') === `#${e.target.id}`);
+      if (!a) return;
+      if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  navLinks.forEach((l) => { const t = $(l.getAttribute('href')); if (t) seen.observe(t); });
+}
