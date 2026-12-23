@@ -417,6 +417,7 @@ if (sv && typeof sv.showModal === 'function') {
   };
   $$('[data-shot]').forEach((b) => b.addEventListener('click', () => {
     list = $$('[data-shot]', b.closest('ul') || document); opener = b;
+    sv.classList.toggle('accent-xray', !!b.closest('.accent-xray'));
     show(list.indexOf(b)); sv.showModal();
   }));
   $('[data-sv-close]', sv).addEventListener('click', () => sv.close());

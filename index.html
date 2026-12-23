@@ -99,7 +99,7 @@
     <header class="scene-head reveal">
       <p class="scene-no">SCENE 03</p>
       <h2>The Timeline</h2>
-      <p class="scene-meta">2 clips live · more rendering</p>
+      <p class="scene-meta">3 clips in the cut · more rendering</p>
     </header>
     <div class="timeline reveal" role="list">
       <div class="ruler" aria-hidden="true"><span>00:00</span> <span>00:10</span> <span>00:20</span> <span>00:30</span></div>
@@ -134,6 +134,22 @@
           <span class="arch-poster" aria-hidden="true">
             <img src="/assets/archivist/archivist-poster.webp" width="640" height="380" alt="" loading="lazy" decoding="async">
             <span class="arch-play"><span>▶</span> Watch 28 s demo</span>
+          </span>
+        </article>
+      </div>
+      <div class="track" role="listitem">
+        <span class="track-label" aria-hidden="true">V3</span>
+        <article class="clip clip-arch clip-desk accent-xray" data-tilt>
+          <button class="clip-stretch" type="button" data-open="desk-reel" data-cursor="Play" aria-label="Open Front Desk: explanation, 48 second demo and screenshots" data-tc-title="Front Desk" data-tc-tag="V3 · 38/40 AI TESTS" data-tc-color="#9CC4D3" data-tc-line="Reads a clinic's emails, WhatsApp messages and bookings, drafts every reply, and sends nothing until a person approves."></button>
+          <div class="arch-copy">
+            <span class="clip-tag">VIDEO DEMO · 38/40 AI TESTS</span>
+            <h3 class="clip-title small">Front Desk</h3>
+            <p class="clip-text">Reads a clinic's emails, WhatsApp messages and bookings, drafts every reply, and sends nothing until a person approves.</p>
+            <span class="clip-meta">n8n · Gemini · WhatsApp · Supabase · React</span>
+          </div>
+          <span class="arch-poster" aria-hidden="true">
+            <img src="/assets/front-desk/front-desk-poster.webp" width="640" height="380" alt="" loading="lazy" decoding="async">
+            <span class="arch-play"><span>▶</span> Watch 48 s demo</span>
           </span>
         </article>
       </div>
@@ -260,7 +276,7 @@
   <div class="wrap">
     <div class="roll reveal">
       <p class="credit"><span>Written &amp; Directed by</span> <b>P.V.S Subhash</b></p>
-      <p class="credit"><span>Starring</span> <b>MOVA</b> <b>Archivist</b></p>
+      <p class="credit"><span>Starring</span> <b>MOVA</b> <b>Archivist</b> <b>Front Desk</b></p>
       <p class="credit"><span>Built with</span> <b>AI, care, and a lot of takes</b></p>
     </div>
     <div class="wrap-up reveal">
@@ -300,6 +316,30 @@
   </ul>
   <p class="pop-note">Sample documents for a fictional company. No real data.</p>
   <p class="pop-links"><a class="btn btn-primary" href="https://knowledge-assistant-virid.vercel.app" target="_blank" rel="noopener">Open Archivist <span aria-hidden="true">↗</span></a> <a class="btn btn-ghost" href="https://github.com/subhashpotluri4000/knowledge-assistant" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+</dialog>
+
+<dialog class="reel-pop accent-xray" id="desk-reel" aria-labelledby="desk-reel-title">
+  <div class="pop-head">
+    <p class="pop-tag">V3 · FRONT DESK · DAILIES</p>
+    <span class="pop-actions"><button class="pop-full" type="button" data-full aria-pressed="false" aria-label="Full screen" title="Full screen"><span class="i-max" aria-hidden="true">⤢</span><span class="i-min" aria-hidden="true">⤡</span><span class="pop-full-txt">Full screen</span></button> <button class="pop-close" type="button" data-close aria-label="Close">✕</button></span>
+  </div>
+  <h3 id="desk-reel-title" class="pop-title">Front Desk</h3>
+  <p class="pop-logline">An AI front desk for a small clinic. Patients write by email, WhatsApp or the website. It works out what each message needs, picks out the name, day and service, and drafts a reply using only the clinic's own facts. <b>Nothing is sent</b> until a person presses Approve.</p>
+  <ul class="pop-facts">
+    <li><b>Tested with the real AI</b><span>38 of 40 made-up messages passed, including all 6 safety tests. Median time: 1.7 s a message.</span></li>
+    <li><b>Can't invent a price</b><span>Ordinary code checks every price in a draft against the clinic's list. If one doesn't match, a person takes over.</span></li>
+    <li><b>Spots risky messages</b><span>Trick orders to the AI are ignored, and a supplier's changed bank account is flagged as possible fraud.</span></li>
+    <li><b>My role</b><span>Directed the build with AI: chose the problem, set the rules, connected the real accounts and tested every phase.</span></li>
+  </ul>
+  <video class="pop-video" muted playsinline loop controls preload="none" poster="/assets/front-desk/front-desk-poster.webp" width="1280" height="760">
+    <source data-src="/assets/front-desk/front-desk-demo.mp4" type="video/mp4">
+  </video>
+  <ul class="pop-shots">
+    <li><button class="shot-btn" type="button" data-shot data-cursor="View" aria-label="View full screen: Approve first"><img src="/assets/front-desk/front-desk-1-approval.webp" loading="lazy" decoding="async" alt="Front Desk inbox: a WhatsApp booking request with free time slots and a drafted reply waiting for approval"></button><span>Approve first</span></li>
+    <li><button class="shot-btn" type="button" data-shot data-cursor="View" aria-label="View full screen: Fraud warning"><img src="/assets/front-desk/front-desk-2-invoice-warning.webp" loading="lazy" decoding="async" alt="Front Desk warning that a supplier invoice shows a different bank account from the first invoice"></button><span>Fraud warning</span></li>
+    <li><button class="shot-btn" type="button" data-shot data-cursor="View" aria-label="View full screen: 38/40 tests"><img src="/assets/front-desk/front-desk-3-tests-38-of-40.webp" loading="lazy" decoding="async" alt="Front Desk monitoring page: 38 of 40 test messages passed, 95 percent"></button><span>38/40 tests</span></li>
+  </ul>
+  <p class="pop-note">Fictional clinic and made-up patients. The full system runs on my own computer, so this is a recorded demo.</p>
 </dialog>
 <dialog class="tc-stage" id="tc-stage" aria-label="Title card"></dialog>
 <dialog class="shot-view" id="shot-view" aria-label="Screenshot">
